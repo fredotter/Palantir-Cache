@@ -1,0 +1,37 @@
+.btnMain, .btnSecond, .btnText { cursor: pointer; text-decoration: none; white-space: nowrap; font-family: var(--font-label); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; transition: background-color var(--t-hover) var(--ease), border-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease); }
+.btnMain { height: 44px; padding: 0 20px; background: var(--text); color: var(--page); border: 0; font-size: 15px; }
+.btnMain:hover { background: white; }
+.btnMain:active { background: var(--muted); transition: none; }
+.btnSecond { height: 34px; padding: 0 14px; background: transparent; color: var(--text); border: 1px solid var(--control); font-size: 13px; }
+.btnSecond:hover { border-color: var(--muted); }
+.btnSecond:active { background: var(--line); transition: none; }
+.btnText { min-height: 32px; padding: 0; background: none; border: 0; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.btnText:hover { color: var(--text); }
+
+.header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.titleRow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.title { margin: 0; font-weight: 400; font-size: 32px; line-height: 40px; }
+.sub { margin: 6px 0 0; display: flex; align-items: center; gap: 12px; }
+.checkBox { width: 28px; height: 28px; background: var(--text); color: var(--page); display: flex; align-items: center; justify-content: center; }
+
+.step { margin-bottom: 4px; display: flex; align-items: center; gap: 16px; font-size: 13px; font-family: var(--font-label); font-weight: 500; }
+.stepTrack { flex: 1; height: 3px; background: var(--line); overflow: hidden; }
+.stepFill { height: 3px; background: var(--text); transform-origin: left; transition: transform var(--t-progress) var(--ease-decel); }
+
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; font: 500 12px var(--font-label); white-space: nowrap; border: 1px solid transparent; }
+.neutral { background: var(--raised); color: var(--muted); border-color: var(--line); }
+.risk { background: var(--red-fill); color: var(--red-text); }
+.transfer { background: var(--transfer-fill); color: var(--transfer-text); }
+.test { background: var(--test-fill); color: var(--test-text); }
+
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); }
+.tab { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: 400 14px var(--font-read); cursor: pointer; transition: color var(--t-hover) var(--ease); }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); font: 500 14px var(--font-label); }
+.count { font-size: 12px; padding: 1px 6px; background: var(--raised); color: var(--muted); }
+.fade { animation: fade var(--t-section) var(--ease) both; }
+@keyframes fade { from { opacity: 0; } }
+
+.callout { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; font-size: 15px; line-height: 22px; background: var(--red-fill); border-left: 3px solid var(--red-bar); }
+.callout .btnText { color: var(--text); }
+.info { background: var(--transfer-fill); border-left-color: var(--transfer-text); flex-direction: column; align-items: flex-start; gap: 0; }

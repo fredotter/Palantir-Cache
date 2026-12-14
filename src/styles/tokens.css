@@ -1,0 +1,54 @@
+/* Cache design tokens. Colours from Blueprint (@blueprintjs/colors, Apache 2.0) dark scale and intents.
+   Copy into src/styles/tokens.css. Every colour in the app comes from here. */
+
+
+:root {
+  /* Frame */
+  --page: #1C2127;          /* Blueprint Dark Gray 1 */
+  --card: #252A31;          /* Dark Gray 2 */
+  --raised: #2F343C;        /* hover, active nav, suggested row */
+  --row-alt: #282D34;       /* zebra on odd table rows */
+  --line: #383E47;          /* dividers, empty bar track */
+  --control: #404854;       /* secondary button border */
+  --bar-grey: #738091;      /* "used before expiry" fill */
+  --muted: #ABB3BF;         /* second lines, captions, travel stripe */
+  --text: #F6F7F9;          /* main text, main button, expiry tick */
+
+  /* Waste: the only alarm colour */
+  --red-text: #FA999C;      /* Red 5, text */
+  --red-bar: #E76A6E;       /* Red 4, bars and borders */
+  --red-fill: #4F3036;      /* danger tag and callout fill */
+  --red-hold: #8E292C;      /* Red 1, hold-to-destroy fill and border */
+
+  /* Decision tags (History and Review complete only) */
+  --transfer-text: #8ABBFF; --transfer-fill: #273C59;  /* Blue 5 on fill */
+  --test-text: #FBB360;     --test-fill: #4E3D2B;      /* Orange 5 on fill */
+
+  --focus: #4C90F0;
+  --tour-dim: rgba(17, 20, 24, 0.8);
+  --tour-surface: #F5F5F5; --tour-ink: #0B0B0C; --tour-ink-2: #3A3A40; --tour-ink-3: #55555C;
+  --checklist-surface: #252A31;
+
+  /* Patterns */
+  --hatch-red: repeating-linear-gradient(135deg, #E76A6E 0 3px, #4F3036 3px 6px);   /* lost unless a test extends the date */
+  --hatch-travel: repeating-linear-gradient(135deg, #ABB3BF 0 2px, #383E47 2px 5px); /* travel time */
+
+  /* Type */
+  --font-read: "Alliance No.2", Inter, system-ui, sans-serif;   /* everything people read, 400 */
+  --font-label: "Alliance No.1", Inter, system-ui, sans-serif;  /* buttons, labels, key numbers, 500 */
+
+  /* Space (8 px steps) */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px;
+  --sidebar-w: 248px; --content-max: 1080px;
+
+  /* Motion (Blueprint base) */
+  --ease: cubic-bezier(0.4, 1, 0.75, 0.9);       /* Blueprint pt-transition-ease */
+  --ease-decel: cubic-bezier(0.2, 0, 0, 1);
+  --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-hover: 100ms; --t-section: 120ms; --t-step: 200ms; --t-progress: 300ms;
+  --t-payoff: 600ms; --t-payoff-delay: 150ms; --t-hold: 2000ms; --t-rewind: 200ms;
+}
+
+*, *::before, *::after { border-radius: 0 !important; box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--text); font-family: var(--font-read); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

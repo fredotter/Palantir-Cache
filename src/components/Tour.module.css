@@ -1,0 +1,29 @@
+.block { position: fixed; inset: 0; z-index: 40; }
+.dim { position: fixed; inset: 0; background: var(--tour-dim); animation: fade 200ms var(--ease) both; }
+.spot { position: fixed; left: 0; top: 0; outline: 1px solid var(--tour-surface); box-shadow: 0 0 0 4000px var(--tour-dim); transition: transform 240ms var(--ease-inout); pointer-events: none; }
+.pop, .welcome { position: fixed; z-index: 41; background: var(--tour-surface); color: var(--tour-ink); animation: rise 160ms var(--ease) both; box-shadow: 0 8px 32px var(--tour-dim); }
+.pop { width: 300px; padding: 14px 16px 16px; }
+.pop p { margin: 0 0 14px; color: var(--tour-ink-2); }
+.caret { position: absolute; width: 12px; height: 12px; background: var(--tour-surface); transform: rotate(45deg); }
+.welcome { left: calc(50% - 200px); top: calc(50% - 150px); width: 400px; padding: 28px; }
+.welcome h2 { margin: 12px 0; font: 400 26px/32px var(--font-read); }
+.welcome p { margin: 0 0 16px; color: var(--tour-ink-2); }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.actions > div { display: flex; gap: 16px; }
+.dark { height: 32px; padding: 0 14px; background: var(--tour-ink); color: var(--tour-surface); border: 0; font: 500 14px var(--font-label); cursor: pointer; }
+.link { padding: 0; min-height: 32px; background: none; border: 0; color: var(--tour-ink-3); text-decoration: underline; text-underline-offset: 4px; font: 500 14px var(--font-label); cursor: pointer; }
+.num { font-size: 12px; color: var(--tour-ink-3); }
+.list { position: fixed; z-index: 41; left: 16px; bottom: 16px; width: 248px; background: var(--checklist-surface); border: 1px solid var(--control); padding: 14px 16px; }
+.listHead { display: flex; justify-content: space-between; font: 500 14px var(--font-label); }
+.listHead span:last-child { font-size: 12px; color: var(--muted); }
+.bar { height: 3px; margin: 10px 0; background: var(--line); }
+.bar div { height: 3px; background: var(--text); transform-origin: left; transition: transform var(--t-progress) var(--ease-decel); }
+.list ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.list li { display: flex; align-items: center; gap: 10px; height: 30px; font-size: 14px; color: var(--muted); }
+.box { width: 18px; height: 18px; border: 1px solid var(--control); display: flex; align-items: center; justify-content: center; }
+.current { color: var(--text) !important; font-family: var(--font-label); font-weight: 500; }
+.current .box { border: 2px solid var(--text); }
+.done .box { background: var(--text); border-color: var(--text); color: var(--page); }
+.listSkip { padding: 0; background: none; border: 0; color: var(--text); text-decoration: underline; text-underline-offset: 4px; font: 500 13px var(--font-label); cursor: pointer; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }

@@ -1,0 +1,14 @@
+.card { background: var(--card); border: 1px solid var(--line); }
+.caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.caption h2 { margin: 0; font: 500 15px/22px var(--font-label); }
+.head, .row, .foot { display: grid; gap: 16px; align-items: center; padding: 0 20px; }
+.head { padding-block: 9px; font-size: 13px; line-height: 18px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.row { position: relative; padding-block: 11px; box-sizing: border-box; font-size: 15px; line-height: 22px; border-bottom: 1px solid var(--raised); transition: background-color var(--t-hover) var(--ease); }
+.row:nth-of-type(odd) { background: var(--row-alt); }
+.clickable:hover, .row.hi { background: var(--raised); }
+.hit { position: absolute; inset: 0; z-index: 1; background: none; border: 0; padding: 0; width: 100%; cursor: pointer; }
+.hit:focus-visible { outline-offset: -2px; }
+.row .above { position: relative; z-index: 2; }
+.chev { font: 500 18px var(--font-label); color: var(--muted); text-align: right; }
+.foot { padding-block: 6px 10px; }
+.right { text-align: right; justify-self: stretch; }

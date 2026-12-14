@@ -1,0 +1,116 @@
+{
+  "_readme": "Illustrative data only. All day values are days from today. Dose counts shown in the UI are rounded to the nearest 10, except doses on hand. dosesAtRisk is stored, not recomputed, so the demo numbers never drift. Candidate losses are computed with the formulas in PRD.md section 7 and must match the values noted in PRD.md acceptance criteria.",
+  "user": { "name": "Capt. Reyes", "initials": "CR", "depot": "North depot", "role": "Health Services Materiel Officer (70K)" },
+  "credit": "A product concept for Palantir by Fred Austin. Not an official Palantir product. Illustrative data.",
+  "settings": {
+    "axisDays": 150,
+    "axisTicks": [0, 30, 60, 90, 120, 150],
+    "testResultDays": 60,
+    "smallLossThreshold": 50,
+    "holdToDestroyMs": 2000
+  },
+  "lots": [
+    {
+      "id": "4471", "medicine": "Antibiotic A", "form": "500 mg tablets", "depot": "North depot",
+      "onHand": 2400, "perDay": 16.9, "perDayLabel": "About 17",
+      "expiresInDays": 38, "runsOutInDays": 142, "dosesAtRisk": 1760,
+      "consumers": [
+        { "name": "North depot (here)", "perDay": 17, "isHere": true },
+        { "name": "Unit Alpha", "perDay": 80 },
+        { "name": "Unit Bravo", "perDay": 50 },
+        { "name": "Unit Charlie", "perDay": 30 }
+      ],
+      "transferCandidates": [
+        { "unit": "Unit Alpha", "perDay": 80, "travelDays": 3 },
+        { "unit": "Unit Bravo", "perDay": 50, "travelDays": 2 },
+        { "unit": "Unit Charlie", "perDay": 30, "travelDays": 2 }
+      ]
+    },
+    {
+      "id": "2210", "medicine": "Analgesic B", "form": "injection", "depot": "East depot",
+      "onHand": 900, "perDay": 7.5, "perDayLabel": "About 8",
+      "expiresInDays": 55, "runsOutInDays": 120, "dosesAtRisk": 490,
+      "consumers": [
+        { "name": "East depot (here)", "perDay": 7.5, "isHere": true },
+        { "name": "Unit Bravo", "perDay": 20 },
+        { "name": "Unit Delta", "perDay": 12 },
+        { "name": "Unit Charlie", "perDay": 8 }
+      ],
+      "transferCandidates": [
+        { "unit": "Unit Bravo", "perDay": 20, "travelDays": 2 },
+        { "unit": "Unit Delta", "perDay": 12, "travelDays": 4 },
+        { "unit": "Unit Charlie", "perDay": 8, "travelDays": 2 }
+      ]
+    },
+    {
+      "id": "1029", "medicine": "Antibiotic A", "form": "500 mg tablets", "depot": "West depot",
+      "onHand": 1100, "perDay": 11.5, "perDayLabel": "About 11",
+      "expiresInDays": 71, "runsOutInDays": 96, "dosesAtRisk": 290,
+      "consumers": [
+        { "name": "West depot (here)", "perDay": 11.5, "isHere": true },
+        { "name": "Unit Echo", "perDay": 10 },
+        { "name": "Unit Foxtrot", "perDay": 12 }
+      ],
+      "transferCandidates": [
+        { "unit": "Unit Echo", "perDay": 10, "travelDays": 4 },
+        { "unit": "Unit Foxtrot", "perDay": 12, "travelDays": 6 }
+      ]
+    },
+    {
+      "id": "5520", "medicine": "Antiemetic D", "form": "tablets", "depot": "East depot",
+      "onHand": 300, "perDay": 4.3, "perDayLabel": "About 4",
+      "expiresInDays": 64, "runsOutInDays": 70, "dosesAtRisk": 30,
+      "consumers": [
+        { "name": "East depot (here)", "perDay": 4.3, "isHere": true },
+        { "name": "Unit Bravo", "perDay": 3 },
+        { "name": "Unit Delta", "perDay": 3 }
+      ],
+      "transferCandidates": [
+        { "unit": "Unit Bravo", "perDay": 3, "travelDays": 2 },
+        { "unit": "Unit Delta", "perDay": 3, "travelDays": 5 }
+      ]
+    },
+    {
+      "id": "6021", "medicine": "Antiviral C", "form": "capsules", "depot": "North depot",
+      "onHand": 610, "perDay": 10, "perDayLabel": "About 10",
+      "expiresInDays": 100, "runsOutInDays": 61, "dosesAtRisk": 0,
+      "consumers": [], "transferCandidates": []
+    },
+    {
+      "id": "3305", "medicine": "Analgesic B", "form": "injection", "depot": "West depot",
+      "onHand": 440, "perDay": 10, "perDayLabel": "About 10",
+      "expiresInDays": 120, "runsOutInDays": 44, "dosesAtRisk": 0,
+      "consumers": [], "transferCandidates": []
+    }
+  ],
+  "tests": [
+    { "lotId": "6610", "medicine": "Analgesic B", "form": "injection", "depot": "East depot", "expiresInDays": 20, "resultDueInDays": -9, "status": "late" },
+    { "lotId": "7783", "medicine": "Antiviral C", "form": "capsules", "depot": "North depot", "expiresInDays": 90, "resultDueInDays": 30, "status": "onTrack" },
+    { "lotId": "9014", "medicine": "Antibiotic A", "form": "500 mg tablets", "depot": "North depot", "expiresInDays": null, "resultDueInDays": null, "status": "passed", "detail": "Extended 12 months" }
+  ],
+  "transfers": [
+    { "lotId": "8812", "medicine": "Antiviral C", "form": "capsules", "from": "North depot", "to": "Unit Charlie", "stage": "shipped", "statusText": "Arrives in 2 days" },
+    { "lotId": "7120", "medicine": "Antiemetic D", "form": "tablets", "from": "East depot", "to": "Unit Bravo", "stage": "accepted", "statusText": "Ships tomorrow" },
+    { "lotId": "5102", "medicine": "Antibiotic A", "form": "500 mg tablets", "from": "West depot", "to": "Unit Bravo", "stage": "received", "statusText": "Received Nov 15" }
+  ],
+  "transferStages": ["requested", "accepted", "shipped", "received"],
+  "history": [
+    { "when": "Today", "lotId": "8812", "decision": "Transferred", "kind": "transfer", "detail": "Unit Charlie", "by": "Capt. Reyes" },
+    { "when": "Yesterday", "lotId": "9014", "decision": "Test passed", "kind": "test", "detail": "Extended 12 months", "by": "Testing lab" },
+    { "when": "Dec 4", "lotId": "7783", "decision": "Nominated for testing", "kind": "test", "detail": "", "by": "Sgt. Lee" },
+    { "when": "Nov 28", "lotId": "3990", "decision": "Destroyed", "kind": "destroy", "detail": "Temperature breach", "by": "Capt. Reyes" },
+    { "when": "Nov 20", "lotId": "6610", "decision": "Nominated for testing", "kind": "test", "detail": "", "by": "Sgt. Lee" },
+    { "when": "Nov 12", "lotId": "5102", "decision": "Transferred", "kind": "transfer", "detail": "Unit Bravo", "by": "Capt. Reyes" }
+  ],
+  "destroyReasons": ["Damaged or contaminated", "Recalled by manufacturer", "Storage temperature breach", "Failed shelf-life test"],
+  "tour": [
+    { "step": 1, "route": "/", "target": null, "section": "Overview", "kind": "welcome", "title": "Welcome to Cache", "text": "Find medicine that will expire before it gets used, and decide what to do with it.", "primary": "Show me around", "secondary": "Skip tour" },
+    { "step": 2, "route": "/", "target": "overview-hero", "section": "Overview", "placement": "bottom-start", "text": "This is how many doses will go to waste if nothing changes." },
+    { "step": 3, "route": "/", "target": "overview-chart", "section": "Overview", "placement": "top-end", "text": "Grey gets used in time. Red goes to waste." },
+    { "step": 4, "route": "/review", "target": "review-first-row", "section": "Expiry review", "placement": "bottom-start", "text": "Each row is one lot. Red shows how many doses will go to waste." },
+    { "step": 5, "route": "/review", "target": "page-cta", "section": "Expiry review", "placement": "bottom-end", "text": "Go through them one at a time, starting here." },
+    { "step": 6, "route": "/tests", "target": "tests-table", "section": "Tests waiting", "placement": "bottom-start", "text": "Lots sent to the lab to see if they can be used for longer." },
+    { "step": 7, "route": "/transfers", "target": "transfers-first-row", "section": "Transfers", "placement": "bottom-end", "text": "Follow each shipment from request to arrival." },
+    { "step": 8, "route": "/history", "target": "history-table", "section": "History", "placement": "bottom-start", "text": "Every decision is saved here, with who made it and when.", "primary": "Finish" }
+  ]
+}

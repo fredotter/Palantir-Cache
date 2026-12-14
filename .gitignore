@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+.vercel
+.env*
+# local tool settings and the source package (it contains the fonts)
+.claude/
+*.zip
+# Commercial typeface with no confirmed licence (PRD open question 2)
+public/fonts/*.otf
