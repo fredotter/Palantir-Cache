@@ -65,7 +65,7 @@ export function Sidebar() {
         )}
         <button type="button" className={s.user} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
           <span className={s.avatar}>{user.initials}</span>
-          <span className={s.userText}><span>{user.name}</span><span className="caption">{user.depot}</span></span>
+          <span className={s.userText}><span>{user.name}</span><span className="caption">{user.scope}</span></span>
         </button>
       </div>
       <p className={`caption ${s.credit}`}>{credit}</p>

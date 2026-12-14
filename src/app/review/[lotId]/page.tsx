@@ -40,7 +40,7 @@ export default function LotProfile() {
           </div>
           <dl className={p.stats}>
             <div><dt className="caption">On hand</dt><dd>{exactDoses(lot.onHand)} doses</dd></div>
-            <div><dt className="caption">Used per day</dt><dd>{lot.perDayLabel}</dd></div>
+            <div><dt className="caption">Used per day</dt><dd>{lot.perDayLabel}</dd><dd className={p.statNote}>{lot.rateWindowDays} day average</dd></div>
           </dl>
         </div>
         <LotTimeline lot={lot} labels tall />

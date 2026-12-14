@@ -9,6 +9,7 @@ const paths = {
   pin: "M10 18s5.5-5.3 5.5-9.6a5.5 5.5 0 0 0-11 0C4.5 12.700 10 18 10 18zM10 6.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
   truck: "M2.500 5h9v9h-9zM11.500 8h3.500l2.500 3v3h-6M5.500 13.500v1.500M14.500 13.500v1.500",
   check: "M4 10.500l4 4 8-9",
+  close: "M5.500 5.500l9 9M14.500 5.500l-9 9",
 };
 export function Icon({ name, size = 18 }: { name: keyof typeof paths; size?: number }) {
   return (

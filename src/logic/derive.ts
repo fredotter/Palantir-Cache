@@ -16,7 +16,7 @@ export function testRows(d: Decisions): TestRow[] {
     .map<TestRow>(({ lot }) => ({
       lotId: lot.id, medicine: lot.medicine, form: lot.form, depot: lot.depot,
       expiresInDays: lot.expiresInDays, resultDueInDays: settings.testResultDays,
-      status: settings.testResultDays < lot.expiresInDays ? "onTrack" : "afterExpiry",
+      status: "requested",
     }));
   return [...tests, ...added];
 }
@@ -31,7 +31,7 @@ export function transferRows(d: Decisions): TransferRow[] {
   return [...added, ...transfers];
 }
 
-const labels = { transfer: "Transferred", test: "Nominated for testing", keep: "Kept", destroy: "Destroyed" } as const;
+const labels = { transfer: "Transferred", test: "Testing requested", keep: "Kept", destroy: "Destroyed" } as const;
 
 export function historyRows(d: Decisions): HistoryRow[] {
   const added = decided(d).map<HistoryRow>(({ lot, decision }) => ({

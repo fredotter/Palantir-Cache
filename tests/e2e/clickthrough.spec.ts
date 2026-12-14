@@ -97,7 +97,7 @@ test("profile, options, transfer: every control", async ({ page }) => {
 test("options: each Choose button and each whole row", async ({ page }) => {
   await visit(page, "/review/4471/options");
   const cases = [
-    ["Transfer to Unit Alpha", "transfer"], ["Nominate for testing", "done"], ["Keep and review later", "done"], ["Destroy", "destroy"],
+    ["Transfer to Unit Alpha", "transfer"], ["Request testing", "done"], ["Keep and review later", "done"], ["Destroy", "destroy"],
   ];
   for (const [name, dest] of cases) {
     for (const button of [`Choose: ${name}`, name!]) {
@@ -110,7 +110,7 @@ test("options: each Choose button and each whole row", async ({ page }) => {
 
 test("options: the main button follows the suggestion", async ({ page }) => {
   await visit(page, "/review/1029/options");
-  await page.getByRole("button", { name: "Nominate for testing", exact: true }).first().click();
+  await page.getByRole("button", { name: "Request testing", exact: true }).first().click();
   await expect(page).toHaveURL(at("/review/1029/done"));
   await page.goto("/review/5520/options");
   await page.getByRole("button", { name: "Keep and review later", exact: true }).first().click();
@@ -169,7 +169,7 @@ test("done: transfer instead, next lot row, next lot, finish", async ({ page }) 
   await page.getByRole("button", { name: "Choose: Keep and review later" }).click();
   for (const id of ["2210", "1029"]) {
     await page.goto(`/review/${id}/options`);
-    await page.getByRole("button", { name: "Choose: Nominate for testing" }).click();
+    await page.getByRole("button", { name: "Choose: Request testing" }).click();
     await expect(page).toHaveURL(at(`/review/${id}/done`));
   }
   await page.getByRole("link", { name: "Finish review" }).click();
@@ -182,7 +182,7 @@ test("done: transfer instead, next lot row, next lot, finish", async ({ page }) 
 
 test("tests and transfers: tabs, rows, main button", async ({ page }) => {
   for (const [path, tabs, ids, main, back] of [
-    ["/tests", ["Late", "On track", "Passed", "All"], ["6610", "7783", "9014"], "Nominate a lot", "Back to tests"],
+    ["/tests", ["Late", "On track", "Passed", "All"], ["6610", "7783", "9014"], "Request testing", "Back to tests"],
     ["/transfers", ["In transit", "Waiting to ship", "Received", "All"], ["8812", "7120", "5102"], "New transfer", "Back to transfers"],
   ] as const) {
     await visit(page, path);
@@ -199,8 +199,37 @@ test("tests and transfers: tabs, rows, main button", async ({ page }) => {
       await expect(page).toHaveURL(at(path));
     }
     await page.getByRole("link", { name: main }).click();
-    await expect(page).toHaveURL(at("/review"));
+    await expect(page).toHaveURL(at(`${path}/new`));
+    await page.getByRole("link", { name: back }).click();
+    await expect(page).toHaveURL(at(path));
   }
+});
+
+test("new transfer: choose a lot, then a unit", async ({ page }) => {
+  await visit(page, "/transfers");
+  await page.getByRole("link", { name: "New transfer" }).click();
+  await expect(page.getByRole("heading", { name: "Choose a lot to transfer" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Transfer lot / })).toHaveCount(4);
+  await page.getByRole("link", { name: "Transfer lot 4471, Antibiotic A" }).click();
+  await expect(page).toHaveURL(at("/review/4471/transfer"));
+  await page.getByRole("button", { name: "Request transfer" }).click();
+  await expect(page).toHaveURL(at("/review/4471/done"));
+  await nav(page, "Transfers").click();
+  await expect(page.getByRole("main")).toContainText("Waiting for Unit Alpha to accept");
+});
+
+test("request testing: only eligible lots can be picked", async ({ page }) => {
+  await visit(page, "/tests");
+  await page.getByRole("link", { name: "Request testing" }).click();
+  await expect(page.getByRole("heading", { name: "Choose a lot to test" })).toBeVisible();
+  await expect(page.getByRole("row").filter({ hasText: "Lot 5520" })).toContainText("Lot value 1,200 dollars, under 10,000");
+  await expect(page.getByRole("button", { name: /lot 5520/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Request testing for lot 1029, Antibiotic A" }).click();
+  await expect(page).toHaveURL(at("/review/1029/done"));
+  await expect(page.getByRole("heading", { name: "Testing requested" })).toBeVisible();
+  await nav(page, "Tests waiting").click();
+  await page.getByRole("tab", { name: /Requested/ }).click();
+  await expect(page.getByRole("main")).toContainText("Lot 1029");
 });
 
 test("history: tabs and export", async ({ page }) => {

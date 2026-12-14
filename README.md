@@ -29,6 +29,7 @@ The Alliance font files are not in this repository because their licence is unco
 ## Docs
 
 - `PRD.md`: the build spec
+- `PRD-v2-research-updates.md`: research changes (P0 built; P1, the declined transfer and cold chain, not yet)
 - `DESIGN_SYSTEM.md`: visual and writing rules
 - `design/`: reference boards and tokens
 
@@ -37,5 +38,8 @@ The Alliance font files are not in this repository because their licence is unco
 - Tour progress follows the boards (step 1 shows 0%), not the PRD formula, which gives 12%.
 - Search follows PRD 5.1: a lot that needs no action expands in place. PRD 6.12 says it opens the profile.
 - The destroy button is marked disabled with `aria-disabled`, so a click can still show "Choose a reason first".
-- A test whose result lands after expiry reads "After expiry", not "On track".
+- Tests requested in the review get their own "Requested" tab. If the result is due after expiry, its diamond is red.
+- The consumer row for the lot's own depot reads "{depot}, this lot" (v2 C4 says both "This depot" and "East depot, this lot").
+- The usage tooltip in v2 C3 is not built, because the v1 bar tooltip it extends was never built.
 - "Tests waiting" still counts the passed test (PRD open question 1).
+- "New transfer" and "Request testing" open a lot picker (`/transfers/new`, `/tests/new`) instead of the PRD's `/review`, so each button starts the action it names. Lots that cannot take the action, and their rows, are not clickable and show no ›.

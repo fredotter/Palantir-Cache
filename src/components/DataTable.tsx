@@ -47,7 +47,7 @@ export function DataTable({ label, columns, rows, title, legend, foot, chevron, 
                 {cell}
               </div>
             ))}
-            {chevron && <span role="cell" className={s.chev} aria-hidden="true">›</span>}
+            {chevron && <span role="cell" className={s.chev} aria-hidden="true">{r.href || r.onSelect ? "›" : ""}</span>}
           </div>
         ))}
         {rows.length === 0 && <div role="row" className={s.row}><span role="cell" className="muted">Nothing here</span></div>}

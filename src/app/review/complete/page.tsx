@@ -6,11 +6,11 @@ import { decisionTag } from "@/components/lot";
 import { OutcomeBar } from "@/components/OutcomeBar";
 import { CheckBox, LotCell, PageHeader, Tag, btn } from "@/components/ui";
 import { lots, settings } from "@/data/seed";
-import { atRiskLots, displayDoses, outcome, type Decision } from "@/logic/review";
+import { atRiskLots, displayDoses, estimated, outcome, type Decision } from "@/logic/review";
 import { useStore } from "@/state/store";
 
 const detail = (d: Decision) =>
-  d.kind === "transfer" ? d.unit : d.kind === "test" ? `Result in ${settings.testResultDays} days` : d.kind === "keep" ? "Next review" : d.reason;
+  d.kind === "transfer" ? d.unit : d.kind === "test" ? `Result in about ${settings.testResultDays} days${estimated}` : d.kind === "keep" ? "Next review" : d.reason;
 
 export default function Complete() {
   const { decisions } = useStore();

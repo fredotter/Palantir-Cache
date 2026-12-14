@@ -5,9 +5,10 @@ export interface Candidate { unit: string; perDay: number; travelDays: number }
 export interface Lot {
   id: string; medicine: string; form: string; depot: string; onHand: number; perDay: number; perDayLabel: string;
   expiresInDays: number; runsOutInDays: number; dosesAtRisk: number;
+  unitPriceUsd: number; monthsSinceLastTest: number | null; rateWindowDays: number; storage: "room" | "refrigerated";
   consumers: Consumer[]; transferCandidates: Candidate[];
 }
-export type TestStatus = "late" | "onTrack" | "passed" | "afterExpiry";
+export type TestStatus = "late" | "onTrack" | "passed" | "requested";
 export interface TestRow {
   lotId: string; medicine: string; form: string; depot: string;
   expiresInDays: number | null; resultDueInDays: number | null; status: TestStatus; detail?: string;

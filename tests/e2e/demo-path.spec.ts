@@ -23,8 +23,8 @@ test("PRD section 9 demo path", async ({ page }) => {
 
   await page.getByRole("link", { name: "Next lot", exact: true }).click();
   await page.getByRole("link", { name: "See options" }).click();
-  await page.getByRole("button", { name: "Choose: Nominate for testing" }).click();
-  await expect(page.getByRole("heading", { name: "Nominated for testing" })).toBeVisible();
+  await page.getByRole("button", { name: "Choose: Request testing" }).click();
+  await expect(page.getByRole("heading", { name: "Testing requested" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Transfer instead" })).toBeHidden();
 
   await page.getByRole("link", { name: "Next lot", exact: true }).click();

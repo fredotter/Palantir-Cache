@@ -10,10 +10,10 @@ import { OutcomeBar } from "@/components/OutcomeBar";
 import { LotTimeline } from "@/components/Timeline";
 import { Callout, CheckBox, LotCell, LotLine, PageHeader, btn } from "@/components/ui";
 import { lots, settings } from "@/data/seed";
-import { atRiskLots, bucket, candidates, displayDoses, nextUndecided, outcome, testInTime } from "@/logic/review";
+import { atRiskLots, bucket, candidates, displayDoses, estimated, nextUndecided, outcome, testInTime } from "@/logic/review";
 import { useStore } from "@/state/store";
 
-const titles = { transfer: "Transfer requested", test: "Nominated for testing", keep: "Kept for next review", destroy: "Destroyed" };
+const titles = { transfer: "Transfer requested", test: "Testing requested", keep: "Kept for next review", destroy: "Destroyed" };
 
 export default function Done() {
   const { lotId } = useParams<{ lotId: string }>();
@@ -33,7 +33,7 @@ export default function Done() {
   const risk = displayDoses(lot.dosesAtRisk);
   const callout =
     decision.kind === "test" && !testInTime(lot)
-      ? `The result takes about ${settings.testResultDays} days. This lot expires in ${lot.expiresInDays}.`
+      ? `The result takes about ${settings.testResultDays} days${estimated}. This lot expires in ${lot.expiresInDays}.`
       : decision.kind === "keep" && candidates(lot).some((c) => c.lost < lot.dosesAtRisk)
         ? `About ${risk} doses will expire at the current rate of use.`
         : null;

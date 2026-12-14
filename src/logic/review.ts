@@ -20,6 +20,34 @@ export const bestTransfer = (lot: Lot): Evaluated | undefined =>
 
 export const testInTime = (lot: Lot) => settings.testResultDays < lot.expiresInDays;
 
+/** ", estimated" while the test turnaround is our estimate rather than a sourced figure. */
+export const estimated = settings.testResultDaysIsEstimate ? ", estimated" : "";
+
+export const lotValue = (lot: Lot) => Math.round(lot.onHand * lot.unitPriceUsd);
+const dollars = (n: number) => n.toLocaleString("en-US");
+
+export interface Check { ok: boolean; text: string; reason: string }
+
+/** DHA-PM 6430.05: expiry within three months, lot value at least 10,000 dollars, no test in the last 12 months. */
+export function testChecks(lot: Lot): Check[] {
+  const months = Math.round(settings.testWindowDays / 30);
+  const value = lotValue(lot);
+  const min = settings.testMinValueUsd;
+  const soon = lot.expiresInDays <= settings.testWindowDays;
+  const enough = value >= min;
+  const untested = lot.monthsSinceLastTest === null || lot.monthsSinceLastTest > 12;
+  return [
+    { ok: soon, text: soon ? `Expires within ${months} months` : `Expires in more than ${months} months`, reason: `expiry more than ${months} months away` },
+    { ok: enough, text: enough ? `Lot value ${dollars(value)} dollars` : `Lot value ${dollars(value)} dollars, under ${dollars(min)}`, reason: `lot value under ${dollars(min)} dollars` },
+    { ok: untested, text: untested ? "No test in the last 12 months" : `Tested ${lot.monthsSinceLastTest} months ago`, reason: "tested in the last 12 months" },
+  ];
+}
+
+export const eligible = (lot: Lot) => testChecks(lot).every((c) => c.ok);
+
+export const ineligibleReason = (lot: Lot) =>
+  `This lot is not eligible for testing: ${testChecks(lot).filter((c) => !c.ok).map((c) => c.reason).join(" and ")}`;
+
 export const displayDoses = (n: number) => (Math.round(n / 10) * 10).toLocaleString("en-US");
 export const exactDoses = (n: number) => n.toLocaleString("en-US");
 
@@ -28,7 +56,7 @@ export function suggestion(lot: Lot): Exclude<DecisionKind, "destroy"> {
   const best = bestTransfer(lot);
   if (best && best.lost === 0) return "transfer";
   if (lot.dosesAtRisk < settings.smallLossThreshold) return "keep";
-  if (testInTime(lot)) return "test";
+  if (eligible(lot) && testInTime(lot)) return "test";
   return best && best.lost < lot.dosesAtRisk ? "transfer" : "keep";
 }
 

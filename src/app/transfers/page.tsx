@@ -43,7 +43,7 @@ function Transfers() {
   const rows = transferRows(decisions);
   return (
     <div className="stack">
-      <PageHeader title="Transfers" action={<Link href="/review" className={btn.main}>New transfer</Link>} />
+      <PageHeader title="Transfers" action={<Link href="/transfers/new" className={btn.main}>New transfer</Link>} />
       <Tabs active={tab} onChange={setTab} tabs={([["all", "All"], ["transit", "In transit"], ["waiting", "Waiting to ship"], ["received", "Received"]] as const)
         .map(([id, label]) => ({ id, label, count: rows.filter(views[id]).length }))} />
       <Fade key={tab}>

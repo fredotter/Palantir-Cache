@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { DataTable } from "@/components/DataTable";
 import { Axis, Legend, LotTimeline } from "@/components/Timeline";
 import { LotCell, PageHeader, btn } from "@/components/ui";
-import { lots } from "@/data/seed";
+import { lots, settings } from "@/data/seed";
 import { openTransfers, testRows, transferRows } from "@/logic/derive";
 import { atRiskLots, byRisk, displayDoses, outcome } from "@/logic/review";
 import { decisionTag } from "@/components/lot";
@@ -32,7 +32,7 @@ export default function Overview() {
 
   return (
     <div className="stack">
-      <PageHeader title="Overview" />
+      <PageHeader title="Overview" sub={`Synced from ${settings.syncedFrom} ${settings.syncedMinutesAgo} min ago`} />
       <div className={p.kpis}>
         <section className={`card ${p.hero}`} data-tour="overview-hero">
           <div>

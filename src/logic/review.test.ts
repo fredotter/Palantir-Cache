@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { lots } from "../data/seed";
+import { lots, type Lot } from "../data/seed";
 import { historyRows, openTransfers, testRows, transferRows } from "./derive";
 import {
-  atRiskLots, bestTransfer, candidates, displayDoses, neededPerDay, nextUndecided, outcome, suggestion, type Decisions,
+  atRiskLots, bestTransfer, candidates, displayDoses, eligible, evaluate, ineligibleReason, lotValue, neededPerDay, nextUndecided,
+  outcome, suggestion, testChecks, testInTime, type Decisions,
 } from "./review";
 
 const lot = (id: string) => lots.find((l) => l.id === id)!;
@@ -45,5 +46,32 @@ describe("PRD section 10", () => {
   it("next lot wraps to the start", () => {
     expect(nextUndecided(order, {}, "5520")?.id).toBe("4471");
     expect(nextUndecided(order, demo, "5520")).toBeUndefined();
+  });
+});
+
+describe("PRD v2", () => {
+  it("testing eligibility (C1 table)", () => {
+    const table = { "4471": [23520, true, false], "2210": [12600, true, false], "1029": [10780, true, true], "5520": [1200, false, true] } as const;
+    for (const [id, [value, ok, inTime]] of Object.entries(table)) {
+      expect([lotValue(lot(id)), eligible(lot(id)), testInTime(lot(id))]).toEqual([value, ok, inTime]);
+    }
+    expect(testChecks(lot("1029")).map((c) => c.text)).toEqual(["Expires within 3 months", "Lot value 10,780 dollars", "No test in the last 12 months"]);
+    expect(testChecks(lot("5520"))[1]!.text).toBe("Lot value 1,200 dollars, under 10,000");
+    expect(ineligibleReason(lot("5520"))).toBe("This lot is not eligible for testing: lot value under 10,000 dollars");
+  });
+  it("suggestions under the new rule 3", () => {
+    expect(Object.fromEntries(order.map((l) => [l.id, suggestion(l)]))).toEqual({ "4471": "transfer", "2210": "transfer", "1029": "test", "5520": "keep" });
+    // An eligible lot whose result arrives in time is no longer suggested for testing once it fails a check.
+    expect(suggestion({ ...lot("1029"), monthsSinceLastTest: 6 })).not.toBe("test");
+  });
+  it("lot 4402 numbers (section 6)", () => {
+    const l4402: Lot = {
+      id: "4402", medicine: "Antiemetic D", form: "tablets", depot: "West depot", onHand: 400, perDay: 4, perDayLabel: "About 4",
+      expiresInDays: 80, runsOutInDays: 100, dosesAtRisk: 80, unitPriceUsd: 4, monthsSinceLastTest: null, rateWindowDays: 90, storage: "room",
+      consumers: [], transferCandidates: [{ unit: "Unit Echo", perDay: 6, travelDays: 4 }],
+    };
+    expect(l4402.onHand - l4402.perDay * l4402.expiresInDays).toBe(80);
+    expect(evaluate(l4402, l4402.transferCandidates[0]!)).toMatchObject({ lost: 0, usedUp: 71 });
+    expect([lotValue(l4402), eligible(l4402), suggestion(l4402)]).toEqual([1600, false, "transfer"]);
   });
 });
