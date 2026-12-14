@@ -1,0 +1,9 @@
+node_modules
+.next
+.claude
+presentation
+*.zip
+public/fonts/*.otf
+test-results
+playwright-report
+.env*
