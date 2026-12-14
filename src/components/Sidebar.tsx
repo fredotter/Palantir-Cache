@@ -13,6 +13,9 @@ import s from "./Shell.module.css";
 
 export function Sidebar() {
   const path = usePathname();
+  // A step started from "New transfer" or "Request testing" belongs to that page. Read after mount: no hydration mismatch.
+  const [from, setFrom] = useState<string | null>(null);
+  useEffect(() => setFrom(new URLSearchParams(window.location.search).get("from")), [path]);
   const router = useRouter();
   const { decisions, reset, tourStart } = useStore();
   const [search, setSearch] = useState(false);
@@ -33,7 +36,7 @@ export function Sidebar() {
 
   // A returned lot's screens belong to Transfers, where its row lives.
   const returned = allLots.some((l) => l.inReview === false && path.startsWith(`/review/${l.id}`));
-  const here = returned ? "/transfers" : path;
+  const here = returned ? "/transfers" : from === "transfers" || from === "tests" ? `/${from}` : path;
   const nav = [
     { href: "/", label: "Home", icon: "home" },
     { href: "/review", label: "Expiry review", icon: "clock", count: atRiskLots(lots).filter((l) => !decisions[l.id]).length },

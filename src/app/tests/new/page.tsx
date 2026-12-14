@@ -27,7 +27,7 @@ export default function NewTest() {
           const failed = testChecks(lot).filter((c) => !c.ok);
           return {
             key: lot.id,
-            onSelect: open ? () => { decide(lot.id, { kind: "test" }); router.push(`/review/${lot.id}/done`); } : undefined,
+            onSelect: open ? () => { decide(lot.id, { kind: "test" }); router.push(`/review/${lot.id}/done?from=tests`); } : undefined,
             name: `Request testing for lot ${lot.id}, ${lot.medicine}`,
             cells: [
               <LotCell key="l" name={`${lot.medicine}, ${lot.form}`} lot={lot.id} depot={lot.depot} />,

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useFrom } from "@/components/useFrom";
 import { DataTable } from "@/components/DataTable";
 import { LotReviewHeader } from "@/components/LotReviewHeader";
 import { Axis, Legend, LotTimeline, Timeline } from "@/components/Timeline";
@@ -25,7 +26,12 @@ function Trip({ lot, c }: { lot: Lot; c: Evaluated }) {
   );
 }
 
-export default function Transfer() {
+export default function Page() {
+  return <Suspense><Transfer /></Suspense>;
+}
+
+function Transfer() {
+  const { from, query } = useFrom();
   const lot = useReviewLot();
   const router = useRouter();
   const { decide } = useStore();
@@ -38,7 +44,7 @@ export default function Transfer() {
   const chosen = all.find((c) => c.unit === picked) ?? best;
   const request = () => {
     decide(lot.id, { kind: "transfer", unit: chosen.unit });
-    router.push(`/review/${lot.id}/done`);
+    router.push(`/review/${lot.id}/done${query}`);
   };
   // A unit that cannot take the lot is never selected; clicking it says why.
   const select = (c: Evaluated) => {
@@ -48,7 +54,7 @@ export default function Transfer() {
 
   return (
     <div className="stack">
-      <LotReviewHeader lot={lot} />
+      <LotReviewHeader lot={lot} from={from} />
       <PageHeader title="Check the transfer" sub={<LotLine lot={lot.id} depot={lot.depot} />}
         action={<button type="button" className={btn.main} onClick={request}>{chosen.unit === best.unit ? "Request transfer" : `Request transfer to ${chosen.unit}`}</button>} />
       <section className={`card ${p.compare}`} aria-label="Before and after">

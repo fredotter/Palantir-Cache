@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
+import { useFrom } from "@/components/useFrom";
 import { DataTable } from "@/components/DataTable";
 import { findLot } from "@/components/lot";
 import { LotReviewHeader } from "@/components/LotReviewHeader";
@@ -15,7 +16,12 @@ import { useStore } from "@/state/store";
 
 const titles = { transfer: "Transfer requested", test: "Testing requested", keep: "Kept for next review", destroy: "Destroyed" };
 
-export default function Done() {
+export default function Page() {
+  return <Suspense><Done /></Suspense>;
+}
+
+function Done() {
+  const started = useFrom();
   const { lotId } = useParams<{ lotId: string }>();
   const router = useRouter();
   const { decisions, hydrated } = useStore();
@@ -27,8 +33,12 @@ export default function Done() {
   }, [hydrated, lot, decision, lotId, router]);
   if (!lot || !decision) return null;
 
-  // A returned lot is outside the review: no progress, and the way out is back to Transfers.
-  const returned = lot.inReview === false;
+  // A returned lot, or a step started from a picker, is outside the review:
+  // no progress, and the way out is back to where it started.
+  const returnedLot = lot.inReview === false;
+  const returned = returnedLot || started.from !== null;
+  const backHref = started.href ?? "/transfers";
+  const backLabel = started.label ?? "Back to transfers";
   const order = atRiskLots(lots);
   const next = returned ? undefined : nextUndecided(order, decisions, lot.id);
   const nextHref = next ? `/review/${next.id}` : "/review/complete";
@@ -42,10 +52,10 @@ export default function Done() {
 
   return (
     <div className="stack">
-      <LotReviewHeader lot={lot} done />
+      <LotReviewHeader lot={lot} done from={started.from} />
       <PageHeader title={titles[decision.kind]} badge={<CheckBox />} sub={<LotLine lot={lot.id} depot={lot.depot} />}
         action={returned
-          ? <Link href="/transfers" className={btn.main}>Back to transfers</Link>
+          ? <Link href={backHref} className={btn.main}>{backLabel}</Link>
           : <Link href={nextHref} className={btn.main}>{next ? "Next lot" : "Finish review"}</Link>} />
       {!returned && <OutcomeBar key={lot.id} title={`Review progress, ${displayDoses(outcome(order, decisions).total)} doses at risk`}
         outcome={outcome(order, decisions)} payoff={{ kind: bucket(decision.kind) as "saved" | "testing" | "loss", doses: lot.dosesAtRisk }} />}
@@ -56,7 +66,7 @@ export default function Done() {
               : decision.kind === "keep" ? `About ${risk} doses will expire at the current rate of use.`
               : decision.kind === "destroy" ? "This lot is recorded as destroyed."
               : `The result takes about ${settings.testResultDays} days${estimated}.`}
-            {` ${lot.returnedFrom} declined it, so it no longer needs action.`}
+            {returnedLot && ` ${lot.returnedFrom} declined it, so it no longer needs action.`}
           </span>
         </Callout>
       )}

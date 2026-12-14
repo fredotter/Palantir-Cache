@@ -5,8 +5,11 @@ import { atRiskLots } from "@/logic/review";
 import { useStore } from "@/state/store";
 import { StepHeader } from "./ui";
 
-export function LotReviewHeader({ lot, done }: { lot: Lot; done?: boolean }) {
+const started = { transfers: ["New transfer", "/transfers"], tests: ["Request testing", "/tests"] } as const;
+
+export function LotReviewHeader({ lot, done, from }: { lot: Lot; done?: boolean; from?: "transfers" | "tests" | null }) {
   const { decisions } = useStore();
+  if (from) return <StepHeader label={started[from][0]} exit={started[from][1]} />;
   if (lot.inReview === false) return <StepHeader label="Returned lot" exit="/transfers" />;
   const order = atRiskLots(lots);
   const count = order.filter((l) => decisions[l.id]).length;

@@ -25,7 +25,7 @@ export default function NewTransfer() {
           const destroyed = decision?.kind === "destroy";
           return {
             key: lot.id,
-            href: destroyed ? undefined : `/review/${lot.id}/transfer`,
+            href: destroyed ? undefined : `/review/${lot.id}/transfer?from=transfers`,
             name: `Transfer lot ${lot.id}, ${lot.medicine}`,
             cells: [
               <LotCell key="l" name={`${lot.medicine}, ${lot.form}`} lot={lot.id} depot={lot.depot} />,

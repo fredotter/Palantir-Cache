@@ -212,11 +212,24 @@ test("new transfer: choose a lot, then a unit", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Choose a lot to transfer" })).toBeVisible();
   await expect(page.getByRole("link", { name: /^Transfer lot / })).toHaveCount(4);
   await page.getByRole("link", { name: "Transfer lot 4471, Antibiotic A" }).click();
-  await expect(page).toHaveURL(at("/review/4471/transfer"));
+  await expect(page).toHaveURL(at("/review/4471/transfer?from=transfers"));
+  // Outside the review: no "Lot 1 of 4", and Transfers stays highlighted.
+  await expect(page.getByText("Lot 1 of 4")).toHaveCount(0);
+  await expect(page.getByText("New transfer", { exact: true })).toBeVisible();
+  await expect(nav(page, "Transfers")).toHaveAttribute("aria-current", "page");
   await page.getByRole("button", { name: "Request transfer" }).click();
-  await expect(page).toHaveURL(at("/review/4471/done"));
-  await nav(page, "Transfers").click();
+  await expect(page).toHaveURL(at("/review/4471/done?from=transfers"));
+  await expect(page.getByRole("main")).not.toContainText("Review progress");
+  await expect(page.getByRole("link", { name: "Next lot" })).toHaveCount(0);
+  await expect(page.getByRole("main")).toContainText("Sent to Unit Alpha");
+  await page.getByRole("link", { name: "Back to transfers" }).click();
+  await expect(page).toHaveURL(at("/transfers"));
   await expect(page.getByRole("main")).toContainText("Waiting for Unit Alpha to accept");
+
+  // Exit on the transfer screen also goes back to Transfers.
+  await page.goto("/review/2210/transfer?from=transfers");
+  await page.getByRole("link", { name: "Exit", exact: true }).click();
+  await expect(page).toHaveURL(at("/transfers"));
 });
 
 test("request testing: only eligible lots can be picked", async ({ page }) => {
@@ -226,9 +239,12 @@ test("request testing: only eligible lots can be picked", async ({ page }) => {
   await expect(page.getByRole("row").filter({ hasText: "Lot 5520" })).toContainText("Lot value 1,200 dollars, under 10,000");
   await expect(page.getByRole("button", { name: /lot 5520/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Request testing for lot 1029, Antibiotic A" }).click();
-  await expect(page).toHaveURL(at("/review/1029/done"));
+  await expect(page).toHaveURL(at("/review/1029/done?from=tests"));
   await expect(page.getByRole("heading", { name: "Testing requested" })).toBeVisible();
-  await nav(page, "Tests waiting").click();
+  await expect(page.getByRole("main")).not.toContainText("Review progress");
+  await expect(nav(page, "Tests waiting")).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "Back to tests" }).click();
+  await expect(page).toHaveURL(at("/tests"));
   await page.getByRole("tab", { name: /Requested/ }).click();
   await expect(page.getByRole("main")).toContainText("Lot 1029");
 });
