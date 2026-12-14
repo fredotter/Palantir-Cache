@@ -70,7 +70,8 @@ function Done() {
           </span>
         </Callout>
       )}
-      {returned && <section className="card" style={{ padding: "20px 24px" }}><LotTimeline lot={lot} labels /></section>}
+      {/* After a transfer the stay-put timeline would show waste that no longer happens. */}
+      {returned && decision.kind !== "transfer" && <section className="card" style={{ padding: "20px 24px" }}><LotTimeline lot={lot} labels /></section>}
       {!returned && callout && (
         <Callout>
           <span>{callout}</span>
