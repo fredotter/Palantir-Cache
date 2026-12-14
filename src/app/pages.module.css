@@ -83,3 +83,8 @@
 .reached i { background: var(--text); border-color: var(--text); }
 .carrier { position: absolute; top: -3px; left: 0; width: 100%; pointer-events: none; transition: transform 400ms var(--ease-inout); }
 .truck { position: absolute; left: 0; width: 22px; height: 22px; margin-left: -11px; background: var(--text); color: var(--page); display: flex; align-items: center; justify-content: center; }
+.railDeclined { width: 25%; }
+.declined { color: var(--muted); }
+.declined i { background: transparent; border-color: var(--muted); }
+.statusAction { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.storageNote { font: 400 13px/18px var(--font-read); color: var(--muted); }

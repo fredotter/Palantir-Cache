@@ -183,12 +183,13 @@ test("done: transfer instead, next lot row, next lot, finish", async ({ page }) 
 test("tests and transfers: tabs, rows, main button", async ({ page }) => {
   for (const [path, tabs, ids, main, back] of [
     ["/tests", ["Late", "On track", "Passed", "All"], ["6610", "7783", "9014"], "Request testing", "Back to tests"],
-    ["/transfers", ["In transit", "Waiting to ship", "Received", "All"], ["8812", "7120", "5102"], "New transfer", "Back to transfers"],
+    ["/transfers", ["Needs action", "In transit", "Waiting to ship", "Received", "All"], ["8812", "7120", "5102"], "New transfer", "Back to transfers"],
   ] as const) {
     await visit(page, path);
-    for (const [i, tab] of tabs.entries()) {
+    for (const tab of tabs) {
       await page.getByRole("tab", { name: new RegExp(tab) }).click();
-      await expect(page.getByRole("link", { name: /^Lot / })).toHaveCount(i === 3 ? 3 : 1);
+      // "All" lists 3 test rows, or 4 transfer rows including the declined one.
+      await expect(page.getByRole("link", { name: /^Lot / })).toHaveCount(tab === "All" ? (path === "/tests" ? 3 : 4) : 1);
       await expect(page).toHaveURL(/\?tab=/);
     }
     for (const id of ids) {

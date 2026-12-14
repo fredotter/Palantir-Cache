@@ -66,3 +66,60 @@ test("no screen says Nominate", async ({ page }) => {
     await expect(page.locator("body")).not.toContainText(/nominat/i);
   }
 });
+
+test("C5: declined transfer, choose another step, back to Transfers", async ({ page }) => {
+  await visit(page);
+  await expect(page.getByRole("main").getByRole("link", { name: /Transfers open/ })).toContainText("1 in transit, 1 needs action");
+  await expect(page.getByRole("main").getByRole("link", { name: /Transfers open/ })).toContainText("2");
+  await expect(page.getByRole("main")).toContainText("2,570");
+
+  await nav(page, "Transfers").click();
+  await expect(page.getByRole("tab", { name: /Needs action/ })).toHaveText(/Needs action\s*1/);
+  await page.getByRole("tab", { name: /Needs action/ }).click();
+  const row = page.getByRole("row").filter({ hasText: "Lot 4402" });
+  for (const text of ["Antiemetic D, tablets", "West depot", "Unit Delta", "Declined", "Declined by Unit Delta"]) await expect(row).toContainText(text);
+  await row.getByRole("link", { name: "Choose another step" }).click();
+
+  await expect(page).toHaveURL(at("/review/4402/options"));
+  await expect(page.getByText("Returned lot")).toBeVisible();
+  await page.getByRole("link", { name: "Transfer to Unit Echo" }).click();
+  const echo = page.getByRole("row").filter({ hasText: "Unit Echo" }).first();
+  await expect(echo).toContainText("Day 71");
+  await expect(echo).toContainText("None");
+  await page.getByRole("button", { name: "Request transfer" }).click();
+  await expect(page).toHaveURL(at("/review/4402/done"));
+  await expect(page.getByRole("main")).not.toContainText("Review progress");
+  await page.getByRole("link", { name: "Back to transfers" }).click();
+  await expect(page).toHaveURL(at("/transfers"));
+  await expect(page.getByRole("tab", { name: /Needs action/ })).toHaveText(/Needs action\s*0/);
+  await expect(page.getByRole("row").nth(1)).toContainText("Waiting for Unit Echo to accept");
+
+  await nav(page, "History").click();
+  await expect(page.getByRole("row")).toHaveCount(1 + 7);
+  await expect(page.getByRole("row").nth(1)).toContainText("Unit Echo");
+  await nav(page, "Home").click();
+  await expect(page.getByRole("main")).toContainText("2,570");
+  await expect(nav(page, "Expiry review")).toContainText("4");
+});
+
+test("C5: the returned lot's exit goes to Transfers", async ({ page }) => {
+  await visit(page, "/review/4402");
+  await expect(page.getByText("Returned lot")).toBeVisible();
+  await page.getByRole("link", { name: "Exit", exact: true }).click();
+  await expect(page).toHaveURL(at("/transfers"));
+});
+
+test("C6: cold storage on the profile and the transfer screen", async ({ page }) => {
+  await visit(page, "/review/2210");
+  await expect(page.getByRole("main")).toContainText("Refrigerated, 2 to 8 C");
+  await page.goto("/review/4471");
+  await expect(page.getByRole("main")).toContainText("Room temperature");
+  await page.goto("/review/2210/transfer");
+  const delta = page.getByRole("row").filter({ hasText: "Unit Delta" });
+  await expect(delta).toContainText("No cold storage");
+  await expect(delta).toContainText("Cannot take");
+  await page.getByRole("button", { name: "Unit Delta cannot take this lot" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("Unit Delta has no cold storage for this lot");
+  await expect(page.getByRole("button", { name: "Request transfer", exact: true })).toBeVisible();
+  await expect(page.getByRole("row").filter({ hasText: "Unit Bravo" })).toContainText("Suggested");
+});

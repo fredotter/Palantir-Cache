@@ -27,8 +27,10 @@ export default function Done() {
   }, [hydrated, lot, decision, lotId, router]);
   if (!lot || !decision) return null;
 
+  // A returned lot is outside the review: no progress, and the way out is back to Transfers.
+  const returned = lot.inReview === false;
   const order = atRiskLots(lots);
-  const next = nextUndecided(order, decisions, lot.id);
+  const next = returned ? undefined : nextUndecided(order, decisions, lot.id);
   const nextHref = next ? `/review/${next.id}` : "/review/complete";
   const risk = displayDoses(lot.dosesAtRisk);
   const callout =
@@ -42,10 +44,24 @@ export default function Done() {
     <div className="stack">
       <LotReviewHeader lot={lot} done />
       <PageHeader title={titles[decision.kind]} badge={<CheckBox />} sub={<LotLine lot={lot.id} depot={lot.depot} />}
-        action={<Link href={nextHref} className={btn.main}>{next ? "Next lot" : "Finish review"}</Link>} />
-      <OutcomeBar key={lot.id} title={`Review progress, ${displayDoses(outcome(order, decisions).total)} doses at risk`}
-        outcome={outcome(order, decisions)} payoff={{ kind: bucket(decision.kind) as "saved" | "testing" | "loss", doses: lot.dosesAtRisk }} />
-      {callout && (
+        action={returned
+          ? <Link href="/transfers" className={btn.main}>Back to transfers</Link>
+          : <Link href={nextHref} className={btn.main}>{next ? "Next lot" : "Finish review"}</Link>} />
+      {!returned && <OutcomeBar key={lot.id} title={`Review progress, ${displayDoses(outcome(order, decisions).total)} doses at risk`}
+        outcome={outcome(order, decisions)} payoff={{ kind: bucket(decision.kind) as "saved" | "testing" | "loss", doses: lot.dosesAtRisk }} />}
+      {returned && (
+        <Callout info>
+          <span>
+            {decision.kind === "transfer" ? `Sent to ${decision.unit}. Their supply officer accepts before it ships.`
+              : decision.kind === "keep" ? `About ${risk} doses will expire at the current rate of use.`
+              : decision.kind === "destroy" ? "This lot is recorded as destroyed."
+              : `The result takes about ${settings.testResultDays} days${estimated}.`}
+            {` ${lot.returnedFrom} declined it, so it no longer needs action.`}
+          </span>
+        </Callout>
+      )}
+      {returned && <section className="card" style={{ padding: "20px 24px" }}><LotTimeline lot={lot} labels /></section>}
+      {!returned && callout && (
         <Callout>
           <span>{callout}</span>
           <Link href={`/review/${lot.id}/transfer`} className={btn.text}>Transfer instead</Link>

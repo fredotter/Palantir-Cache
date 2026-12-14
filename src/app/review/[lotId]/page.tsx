@@ -41,6 +41,7 @@ export default function LotProfile() {
           <dl className={p.stats}>
             <div><dt className="caption">On hand</dt><dd>{exactDoses(lot.onHand)} doses</dd></div>
             <div><dt className="caption">Used per day</dt><dd>{lot.perDayLabel}</dd><dd className={p.statNote}>{lot.rateWindowDays} day average</dd></div>
+            <div><dt className="caption">Storage</dt><dd>{lot.storage === "refrigerated" ? "Refrigerated, 2 to 8 C" : "Room temperature"}</dd></div>
           </dl>
         </div>
         <LotTimeline lot={lot} labels tall />

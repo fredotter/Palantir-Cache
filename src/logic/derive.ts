@@ -1,4 +1,4 @@
-import { history, settings, tests, transfers, user, lots, type HistoryRow, type TestRow, type TransferRow } from "../data/seed";
+import { allLots, history, settings, tests, transfers, user, type HistoryRow, type TestRow, type TransferRow } from "../data/seed";
 import type { Decisions } from "./review";
 
 /** Newest decision first, limited to lots that exist. */
@@ -6,7 +6,7 @@ const decided = (d: Decisions) =>
   Object.entries(d)
     .sort(([, a], [, b]) => b.at - a.at)
     .flatMap(([id, decision]) => {
-      const lot = lots.find((l) => l.id === id);
+      const lot = allLots.find((l) => l.id === id);
       return lot ? [{ lot, decision }] : [];
     });
 
@@ -28,7 +28,9 @@ export function transferRows(d: Decisions): TransferRow[] {
       lotId: lot.id, medicine: lot.medicine, form: lot.form, from: lot.depot, to: decision.unit ?? "",
       stage: "requested", statusText: `Waiting for ${decision.unit} to accept`,
     }));
-  return [...added, ...transfers];
+  // A declined transfer stays on the list, but once its lot has another step it no longer needs action.
+  const seeded = transfers.map((t) => (t.stage === "declined" && d[t.lotId] ? { ...t, resolved: true } : t));
+  return [...added, ...seeded];
 }
 
 const labels = { transfer: "Transferred", test: "Testing requested", keep: "Kept", destroy: "Destroyed" } as const;
@@ -42,7 +44,10 @@ export function historyRows(d: Decisions): HistoryRow[] {
   return [...added, ...history];
 }
 
-export const openTransfers = (rows: TransferRow[]) => rows.filter((r) => r.stage !== "received");
+/** Declined transfers are not open: they have nowhere to go until someone chooses another step. */
+export const openTransfers = (rows: TransferRow[]) => rows.filter((r) => r.stage !== "received" && r.stage !== "declined");
+
+export const needsAction = (rows: TransferRow[]) => rows.filter((r) => r.stage === "declined" && !r.resolved);
 
 export function toCsv(rows: HistoryRow[]): string {
   const cell = (v: string) => `"${v.replace(/"/g, '""')}"`;

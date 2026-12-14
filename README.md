@@ -29,7 +29,7 @@ The Alliance font files are not in this repository because their licence is unco
 ## Docs
 
 - `PRD.md`: the build spec
-- `PRD-v2-research-updates.md`: research changes (P0 built; P1, the declined transfer and cold chain, not yet)
+- `PRD-v2-research-updates.md`: research changes (P0 and P1 built: eligibility, estimates, usage source, region scope, the declined transfer and cold chain)
 - `DESIGN_SYSTEM.md`: visual and writing rules
 - `design/`: reference boards and tokens
 
@@ -43,3 +43,6 @@ The Alliance font files are not in this repository because their licence is unco
 - The usage tooltip in v2 C3 is not built, because the v1 bar tooltip it extends was never built.
 - "Tests waiting" still counts the passed test (PRD open question 1).
 - "New transfer" and "Request testing" open a lot picker (`/transfers/new`, `/tests/new`) instead of the PRD's `/review`, so each button starts the action it names. Lots that cannot take the action, and their rows, are not clickable and show no ›.
+- The returned lot 4402 is searchable but is left out of Overview, Expiry review and the lot pickers (v2 says listing it under "All" is optional). Its screens highlight Transfers in the sidebar.
+- After 4402 gets another step, its declined row stays under "All" as "Declined by Unit Delta. Another step chosen", without the button.
+- The done screen for a returned lot shows a short note and the lot's timeline in place of review progress.

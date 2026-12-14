@@ -15,8 +15,11 @@ export const evaluate = (lot: Lot, c: Candidate): Evaluated => ({
 
 export const candidates = (lot: Lot): Evaluated[] => lot.transferCandidates.map((c) => evaluate(lot, c));
 
+/** A refrigerated lot can only go to a unit with cold storage. */
+export const canTake = (lot: Lot, c: Candidate) => lot.storage !== "refrigerated" || c.coldStorage !== false;
+
 export const bestTransfer = (lot: Lot): Evaluated | undefined =>
-  [...candidates(lot)].sort((a, b) => a.lost - b.lost || a.travelDays - b.travelDays)[0];
+  candidates(lot).filter((c) => canTake(lot, c)).sort((a, b) => a.lost - b.lost || a.travelDays - b.travelDays)[0];
 
 export const testInTime = (lot: Lot) => settings.testResultDays < lot.expiresInDays;
 

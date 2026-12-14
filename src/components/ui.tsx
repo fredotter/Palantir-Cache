@@ -44,14 +44,17 @@ export function PageHeader({ title, badge, sub, action }: { title: string; badge
 
 export const CheckBox = () => <span className={s.checkBox}><Icon name="check" size={16} /></span>;
 
-export function StepHeader({ label, done, total }: { label: string; done: number; total: number }) {
+/** Without `total` there is no progress line: used for a lot outside the review. */
+export function StepHeader({ label, done = 0, total, exit = "/review" }: { label: string; done?: number; total?: number; exit?: string }) {
   return (
     <div className={s.step}>
       <span>{label}</span>
-      <div className={s.stepTrack} role="progressbar" aria-label="Lots with a step" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total}>
-        <div className={s.stepFill} style={{ transform: `scaleX(${done / total})` }} />
-      </div>
-      <Link href="/review" className={s.btnText}>Exit review</Link>
+      {total ? (
+        <div className={s.stepTrack} role="progressbar" aria-label="Lots with a step" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total}>
+          <div className={s.stepFill} style={{ transform: `scaleX(${done / total})` }} />
+        </div>
+      ) : <span className={s.stepGap} />}
+      <Link href={exit} className={s.btnText}>{exit === "/review" ? "Exit review" : "Exit"}</Link>
     </div>
   );
 }

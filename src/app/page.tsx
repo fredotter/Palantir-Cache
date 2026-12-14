@@ -6,7 +6,7 @@ import { DataTable } from "@/components/DataTable";
 import { Axis, Legend, LotTimeline } from "@/components/Timeline";
 import { LotCell, PageHeader, btn } from "@/components/ui";
 import { lots, settings } from "@/data/seed";
-import { openTransfers, testRows, transferRows } from "@/logic/derive";
+import { needsAction, openTransfers, testRows, transferRows } from "@/logic/derive";
 import { atRiskLots, byRisk, displayDoses, outcome } from "@/logic/review";
 import { decisionTag } from "@/components/lot";
 import { useStore } from "@/state/store";
@@ -29,6 +29,7 @@ export default function Overview() {
   const late = tests.filter((t) => t.status === "late").length;
   const transfers = openTransfers(transferRows(decisions));
   const moving = transfers.filter((t) => t.stage === "shipped").length;
+  const blocked = needsAction(transferRows(decisions)).length;
 
   return (
     <div className="stack">
@@ -56,7 +57,7 @@ export default function Overview() {
         </Link>
         <Link href="/transfers" className={`card ${p.kpi}`}>
           <span className={p.kpiLabel}>Transfers open</span><strong>{transfers.length}</strong>
-          <span className="caption">{moving} in transit</span>
+          <span className="caption">{moving} in transit{blocked ? `, ${blocked} ${blocked === 1 ? "needs" : "need"} action` : ""}</span>
         </Link>
       </div>
       <DataTable

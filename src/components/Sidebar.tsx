@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { credit, lots, user } from "@/data/seed";
+import { allLots, credit, lots, user } from "@/data/seed";
 import { openTransfers, testRows, transferRows } from "@/logic/derive";
 import { atRiskLots } from "@/logic/review";
 import { useStore } from "@/state/store";
@@ -31,6 +31,9 @@ export function Sidebar() {
     return () => { document.removeEventListener("keydown", close); document.removeEventListener("pointerdown", close); };
   }, [menu]);
 
+  // A returned lot's screens belong to Transfers, where its row lives.
+  const returned = allLots.some((l) => l.inReview === false && path.startsWith(`/review/${l.id}`));
+  const here = returned ? "/transfers" : path;
   const nav = [
     { href: "/", label: "Home", icon: "home" },
     { href: "/review", label: "Expiry review", icon: "clock", count: atRiskLots(lots).filter((l) => !decisions[l.id]).length },
@@ -47,7 +50,7 @@ export function Sidebar() {
       </button>
       {nav.map((n) => (
         <Link key={n.href} href={n.href} className={s.nav}
-          aria-current={(n.href === "/" ? path === "/" : path.startsWith(n.href)) ? "page" : undefined}>
+          aria-current={(n.href === "/" ? here === "/" : here.startsWith(n.href)) ? "page" : undefined}>
           <span><Icon name={n.icon} />{n.label}</span>
           <span className={s.navCount}>{"count" in n ? n.count : ""}</span>
         </Link>

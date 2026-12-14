@@ -7,6 +7,7 @@ import { StepHeader } from "./ui";
 
 export function LotReviewHeader({ lot, done }: { lot: Lot; done?: boolean }) {
   const { decisions } = useStore();
+  if (lot.inReview === false) return <StepHeader label="Returned lot" exit="/transfers" />;
   const order = atRiskLots(lots);
   const count = order.filter((l) => decisions[l.id]).length;
   const label = done ? `${count} of ${order.length} lots done` : `Lot ${order.findIndex((l) => l.id === lot.id) + 1} of ${order.length}`;

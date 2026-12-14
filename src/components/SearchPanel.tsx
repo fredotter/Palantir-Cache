@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import { lots, type Lot } from "@/data/seed";
+import { allLots as lots, type Lot } from "@/data/seed";
 import { LotTimeline } from "./Timeline";
 import { LotCell } from "./ui";
 import s from "./Shell.module.css";

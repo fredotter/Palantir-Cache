@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { lots, type Lot } from "../data/seed";
-import { historyRows, openTransfers, testRows, transferRows } from "./derive";
+import { allLots, lots } from "../data/seed";
+import { historyRows, needsAction, openTransfers, testRows, transferRows } from "./derive";
 import {
-  atRiskLots, bestTransfer, candidates, displayDoses, eligible, evaluate, ineligibleReason, lotValue, neededPerDay, nextUndecided,
+  atRiskLots, bestTransfer, candidates, canTake, displayDoses, eligible, evaluate, ineligibleReason, lotValue, neededPerDay, nextUndecided,
   outcome, suggestion, testChecks, testInTime, type Decisions,
 } from "./review";
 
@@ -65,13 +65,41 @@ describe("PRD v2", () => {
     expect(suggestion({ ...lot("1029"), monthsSinceLastTest: 6 })).not.toBe("test");
   });
   it("lot 4402 numbers (section 6)", () => {
-    const l4402: Lot = {
-      id: "4402", medicine: "Antiemetic D", form: "tablets", depot: "West depot", onHand: 400, perDay: 4, perDayLabel: "About 4",
-      expiresInDays: 80, runsOutInDays: 100, dosesAtRisk: 80, unitPriceUsd: 4, monthsSinceLastTest: null, rateWindowDays: 90, storage: "room",
-      consumers: [], transferCandidates: [{ unit: "Unit Echo", perDay: 6, travelDays: 4 }],
-    };
+    const l4402 = allLots.find((l) => l.id === "4402")!;
     expect(l4402.onHand - l4402.perDay * l4402.expiresInDays).toBe(80);
     expect(evaluate(l4402, l4402.transferCandidates[0]!)).toMatchObject({ lost: 0, usedUp: 71 });
     expect([lotValue(l4402), eligible(l4402), suggestion(l4402)]).toEqual([1600, false, "transfer"]);
+  });
+});
+
+describe("v2 P1", () => {
+  const empty: Decisions = {};
+
+  it("C5: lot 4402 sits outside the review and its totals", () => {
+    expect(lots.map((l) => l.id)).not.toContain("4402");
+    expect(order.map((l) => l.id)).toEqual(["4471", "2210", "1029", "5520"]);
+    expect(outcome(order, empty).total).toBe(2570);
+  });
+
+  it("C5: the declined transfer needs action until 4402 has a step, and is never open", () => {
+    expect(needsAction(transferRows(empty)).map((r) => r.lotId)).toEqual(["4402"]);
+    expect(openTransfers(transferRows(empty))).toHaveLength(2);
+    const after: Decisions = { "4402": { kind: "transfer", unit: "Unit Echo", at: 1 } };
+    expect(needsAction(transferRows(after))).toHaveLength(0);
+    expect(transferRows(after)[0]).toMatchObject({ lotId: "4402", to: "Unit Echo", stage: "requested" });
+    expect(openTransfers(transferRows(after))).toHaveLength(3);
+    expect(historyRows(after)[0]).toMatchObject({ lotId: "4402", decision: "Transferred", detail: "Unit Echo" });
+    expect(historyRows(after)).toHaveLength(historyRows(empty).length + 1);
+  });
+
+  it("C6: a unit with no cold storage cannot take lot 2210, and Unit Bravo stays best", () => {
+    const l2210 = lot("2210");
+    const delta = l2210.transferCandidates.find((c) => c.unit === "Unit Delta")!;
+    expect(canTake(l2210, delta)).toBe(false);
+    expect(l2210.transferCandidates.filter((c) => canTake(l2210, c)).map((c) => c.unit)).toEqual(["Unit Bravo", "Unit Charlie"]);
+    expect(bestTransfer(l2210)).toMatchObject({ unit: "Unit Bravo", lost: 0 });
+    expect(suggestion(l2210)).toBe("transfer");
+    // Room-temperature lots are unaffected.
+    expect(lot("4471").transferCandidates.every((c) => canTake(lot("4471"), c))).toBe(true);
   });
 });

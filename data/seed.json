@@ -44,9 +44,9 @@
         { "name": "Unit Charlie", "perDay": 8 }
       ],
       "transferCandidates": [
-        { "unit": "Unit Bravo", "perDay": 20, "travelDays": 2 },
-        { "unit": "Unit Delta", "perDay": 12, "travelDays": 4 },
-        { "unit": "Unit Charlie", "perDay": 8, "travelDays": 2 }
+        { "unit": "Unit Bravo", "perDay": 20, "travelDays": 2, "coldStorage": true },
+        { "unit": "Unit Delta", "perDay": 12, "travelDays": 4, "coldStorage": false },
+        { "unit": "Unit Charlie", "perDay": 8, "travelDays": 2, "coldStorage": true }
       ]
     },
     {
@@ -92,6 +92,20 @@
       "expiresInDays": 120, "runsOutInDays": 44, "dosesAtRisk": 0,
       "unitPriceUsd": 14.00, "monthsSinceLastTest": null, "rateWindowDays": 90, "storage": "room",
       "consumers": [], "transferCandidates": []
+    },
+    {
+      "id": "4402", "medicine": "Antiemetic D", "form": "tablets", "depot": "West depot",
+      "onHand": 400, "perDay": 4, "perDayLabel": "About 4",
+      "expiresInDays": 80, "runsOutInDays": 100, "dosesAtRisk": 80,
+      "unitPriceUsd": 4.00, "monthsSinceLastTest": null, "rateWindowDays": 90, "storage": "room",
+      "inReview": false, "returnedFrom": "Unit Delta",
+      "consumers": [
+        { "name": "West depot, this lot", "perDay": 4, "isHere": true },
+        { "name": "Unit Echo", "perDay": 6 }
+      ],
+      "transferCandidates": [
+        { "unit": "Unit Echo", "perDay": 6, "travelDays": 4, "coldStorage": true }
+      ]
     }
   ],
   "tests": [
@@ -102,7 +116,8 @@
   "transfers": [
     { "lotId": "8812", "medicine": "Antiviral C", "form": "capsules", "from": "North depot", "to": "Unit Charlie", "stage": "shipped", "statusText": "Arrives in 2 days" },
     { "lotId": "7120", "medicine": "Antiemetic D", "form": "tablets", "from": "East depot", "to": "Unit Bravo", "stage": "accepted", "statusText": "Ships tomorrow" },
-    { "lotId": "5102", "medicine": "Antibiotic A", "form": "500 mg tablets", "from": "West depot", "to": "Unit Bravo", "stage": "received", "statusText": "Received Nov 15" }
+    { "lotId": "5102", "medicine": "Antibiotic A", "form": "500 mg tablets", "from": "West depot", "to": "Unit Bravo", "stage": "received", "statusText": "Received Nov 15" },
+    { "lotId": "4402", "medicine": "Antiemetic D", "form": "tablets", "from": "West depot", "to": "Unit Delta", "stage": "declined", "statusText": "Declined by Unit Delta" }
   ],
   "transferStages": ["requested", "accepted", "shipped", "received"],
   "history": [
